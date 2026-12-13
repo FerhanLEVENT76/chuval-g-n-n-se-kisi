@@ -10,33 +10,63 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ArsivRouteImport } from './routes/arsiv'
+import { Route as ParcaIdRouteImport } from './routes/parca.$id'
+import { Route as SatinAlIdRouteImport } from './routes/satin-al.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ArsivRoute = ArsivRouteImport.update({
+  id: '/arsiv',
+  path: '/arsiv',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ParcaIdRoute = ParcaIdRouteImport.update({
+  id: '/parca/$id',
+  path: '/parca/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SatinAlIdRoute = SatinAlIdRouteImport.update({
+  id: '/satin-al/$id',
+  path: '/satin-al/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/arsiv': typeof ArsivRoute
+  '/parca/$id': typeof ParcaIdRoute
+  '/satin-al/$id': typeof SatinAlIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/arsiv': typeof ArsivRoute
+  '/parca/$id': typeof ParcaIdRoute
+  '/satin-al/$id': typeof SatinAlIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/arsiv': typeof ArsivRoute
+  '/parca/$id': typeof ParcaIdRoute
+  '/satin-al/$id': typeof SatinAlIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/arsiv' | '/parca/$id' | '/satin-al/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/arsiv' | '/parca/$id' | '/satin-al/$id'
+  id: '__root__' | '/' | '/arsiv' | '/parca/$id' | '/satin-al/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ArsivRoute: typeof ArsivRoute
+  ParcaIdRoute: typeof ParcaIdRoute
+  SatinAlIdRoute: typeof SatinAlIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +78,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/arsiv': {
+      id: '/arsiv'
+      path: '/arsiv'
+      fullPath: '/arsiv'
+      preLoaderRoute: typeof ArsivRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/parca/$id': {
+      id: '/parca/$id'
+      path: '/parca/$id'
+      fullPath: '/parca/$id'
+      preLoaderRoute: typeof ParcaIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/satin-al/$id': {
+      id: '/satin-al/$id'
+      path: '/satin-al/$id'
+      fullPath: '/satin-al/$id'
+      preLoaderRoute: typeof SatinAlIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ArsivRoute: ArsivRoute,
+  ParcaIdRoute: ParcaIdRoute,
+  SatinAlIdRoute: SatinAlIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
